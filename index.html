@@ -19,492 +19,133 @@
     --purple: #a855f7;
     --blue: #38bdf8;
   }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
     font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100vh; overflow-x: hidden;
   }
-
   .app {
-    max-width: 480px;
-    margin: 0 auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    position: relative;
+    max-width: 480px; margin: 0 auto; min-height: 100vh;
+    display: flex; flex-direction: column; background: var(--bg); position: relative;
   }
-
   #splash {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: #050507;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    transition: opacity 0.35s ease;
+    position: fixed; inset: 0; z-index: 90; background: #050507;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; transition: opacity 0.35s ease;
   }
   #splash.hide { opacity: 0; pointer-events: none; }
-  .splash-brand {
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--red-bright);
-    font-style: italic;
-  }
+  .splash-brand { font-size: 32px; font-weight: 900; letter-spacing: 2px; color: var(--red-bright); font-style: italic; }
   .splash-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; }
   .dots { display: flex; gap: 8px; align-items: center; }
-  .dots span {
-    width: 10px; height: 10px; border-radius: 50%; background: var(--red-bright);
-    animation: pulseDot 0.9s infinite ease-in-out;
-  }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--red-bright); animation: pulseDot 0.9s infinite ease-in-out; }
   .dots span:nth-child(2) { width: 7px; height: 7px; animation-delay: 0.2s; opacity: 0.7; }
   @keyframes pulseDot { 0%,100% { transform: scale(0.85); } 50% { transform: scale(1.25); } }
-
   .topbar {
-    height: 52px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #101014;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    height: 52px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+    background: #101014; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30;
   }
   .top-left { display: flex; align-items: center; gap: 10px; }
-  .icon-btn {
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-size: 20px;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 8px;
-  }
-  .logo {
-    font-size: 23px;
-    font-weight: 900;
-    font-style: italic;
-    color: var(--red-bright);
-    letter-spacing: -0.5px;
-  }
+  .icon-btn { background: transparent; border: none; color: var(--text); font-size: 20px; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+  .logo { font-size: 23px; font-weight: 900; font-style: italic; color: var(--red-bright); letter-spacing: -0.5px; }
   .top-right { display: flex; align-items: center; gap: 8px; }
   .balance-pill {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--green);
-    background: #122218;
-    border: 1px solid #1f472d;
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
+    font-size: 13px; font-weight: 800; color: var(--green); background: #122218;
+    border: 1px solid #1f472d; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
   }
-
   .history-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    background: #121217;
-    border-bottom: 1px solid var(--border);
-    position: relative;
+    display: flex; align-items: center; gap: 6px; padding: 7px 10px;
+    background: #121217; border-bottom: 1px solid var(--border); position: relative;
   }
-  .history-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    flex: 1;
-  }
+  .history-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; }
   .history-strip::-webkit-scrollbar { display: none; }
-  .hist-pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    white-space: nowrap;
-    background: #1b2236;
-    color: var(--blue);
-  }
+  .hist-pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; background: #1b2236; color: var(--blue); }
   .hist-pill.mid { background: #261b3a; color: var(--purple); }
   .hist-pill.high { background: #3b1424; color: #fb7185; }
-  .hist-more {
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 3px 9px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
+  .hist-more { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .history-popover {
-    display: none;
-    position: absolute;
-    left: 8px;
-    right: 8px;
-    top: 42px;
-    z-index: 40;
-    background: #14141a;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px;
+    display: none; position: absolute; left: 8px; right: 8px; top: 42px; z-index: 40;
+    background: #14141a; border: 1px solid var(--border); border-radius: 12px; padding: 10px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.65);
   }
   .history-popover.open { display: block; }
-  .popover-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--muted);
-  }
-  .popover-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-  }
-
+  .popover-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--muted); }
+  .popover-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .stage-wrap {
-    position: relative;
-    margin: 8px 10px;
-    height: 235px;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #050507;
+    position: relative; margin: 8px 10px; height: 235px; border-radius: 16px;
+    overflow: hidden; border: 1px solid var(--border); background: #050507;
   }
   canvas#gameCanvas { width: 100%; height: 100%; display: block; }
   .stage-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    position: absolute; inset: 0; pointer-events: none; display: flex;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center;
   }
-  .flew-label {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    color: #ffffff;
-    margin-bottom: 2px;
-    display: none;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
-  }
+  .flew-label { font-size: 19px; font-weight: 800; letter-spacing: 1.2px; color: #ffffff; margin-bottom: 2px; display: none; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
   .flew-label.show { display: block; }
-  .multiplier-text {
-    font-size: 54px;
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    color: #ffffff;
-    line-height: 1.05;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.85);
-  }
+  .multiplier-text { font-size: 54px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1.05; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
   .multiplier-text.crashed { color: var(--red-bright); }
-
   .wait-box {
-    display: none;
-    position: absolute;
-    inset: 0;
-    background: #050507;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px;
+    display: none; position: absolute; inset: 0; background: #050507;
+    flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px;
   }
   .wait-box.show { display: flex; }
-  .loading-banner {
-    max-width: 92%;
-    max-height: 165px;
-    object-fit: contain;
-    border-radius: 10px;
-  }
-  .wait-fallback-title {
-    display: none;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #e5e7eb;
-    text-transform: uppercase;
-  }
-  .wait-bar-track {
-    width: 190px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.16);
-    overflow: hidden;
-  }
-  .wait-bar-fill {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, #ff1e4d, #fb7185);
-    border-radius: 999px;
-    transition: width 0.08s linear;
-  }
-
+  .loading-banner { max-width: 92%; max-height: 165px; object-fit: contain; border-radius: 10px; }
+  .wait-fallback-title { display: none; font-size: 14px; font-weight: 800; letter-spacing: 1px; color: #e5e7eb; text-transform: uppercase; }
+  .wait-bar-track { width: 190px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .wait-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff1e4d, #fb7185); border-radius: 999px; transition: width 0.08s linear; }
   .live-players-badge {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 5;
-    background: rgba(15, 15, 20, 0.88);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 3px 9px;
-    font-size: 11px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    position: absolute; right: 10px; bottom: 10px; z-index: 5; background: rgba(15, 15, 20, 0.88);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; gap: 6px;
   }
   .avatars { display: flex; }
-  .avatars span {
-    width: 16px; height: 16px; border-radius: 50%;
-    border: 1.5px solid #0b0b0e;
-    margin-left: -5px;
-    display: inline-block;
-  }
+  .avatars span { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #0b0b0e; margin-left: -5px; display: inline-block; }
   .avatars span:first-child { margin-left: 0; background: #f59e0b; }
   .avatars span:nth-child(2) { background: #ec4899; }
   .avatars span:nth-child(3) { background: #38bdf8; }
-
-  .bet-panels {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 0 10px 8px;
-  }
-  .bet-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 9px;
-  }
-  .bet-top-row {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .segmented {
-    display: inline-flex;
-    background: #0d0d11;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 2px;
-  }
-  .segmented button {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
+  .bet-panels { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 8px; }
+  .bet-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 9px; }
+  .bet-top-row { display: flex; justify-content: center; margin-bottom: 8px; }
+  .segmented { display: inline-flex; background: #0d0d11; border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
+  .segmented button { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 999px; cursor: pointer; }
   .segmented button.active { background: var(--panel-2); color: var(--text); }
-
-  .bet-body {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 9px;
-    align-items: stretch;
-  }
-  .stepper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #0d0d11;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 4px 6px;
-    margin-bottom: 6px;
-  }
-  .stepper button {
-    width: 28px; height: 28px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--panel-2);
-    color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer;
-  }
-  .stepper input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: var(--text);
-    text-align: center;
-    font-size: 14px;
-    font-weight: 800;
-    outline: none;
-  }
-  .chips {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5px;
-  }
-  .chip {
-    background: #0d0d11;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 8px;
-    padding: 5px 0;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .chip:hover { color: var(--text); border-color: #4b5563; }
-
+  .bet-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 9px; align-items: stretch; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; background: #0d0d11; border: 1px solid var(--border); border-radius: 10px; padding: 4px 6px; margin-bottom: 6px; }
+  .stepper button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; }
+  .stepper input { width: 100%; background: transparent; border: none; color: var(--text); text-align: center; font-size: 14px; font-weight: 800; outline: none; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .chip { background: #0d0d11; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 5px 0; font-size: 11px; font-weight: 800; cursor: pointer; }
   .action-btn {
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 82px;
-    background: linear-gradient(180deg, #28a745, #1e7e34);
-    box-shadow: 0 4px 0 #115220;
+    border: none; border-radius: 12px; color: #fff; font-weight: 900; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 82px; background: linear-gradient(180deg, #28a745, #1e7e34); box-shadow: 0 4px 0 #115220;
   }
-  .action-btn.cancel {
-    background: linear-gradient(180deg, #ef4444, #b91c1c);
-    box-shadow: 0 4px 0 #7f1d1d;
-  }
-  .action-btn.cashout {
-    background: linear-gradient(180deg, #f59e0b, #d97706);
-    box-shadow: 0 4px 0 #92400e;
-  }
+  .action-btn.cancel { background: linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
+  .action-btn.cashout { background: linear-gradient(180deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
   .action-btn .big { font-size: 17px; letter-spacing: 0.4px; }
   .action-btn .sub { font-size: 12px; opacity: 0.95; }
-
-  .auto-row {
-    display: none;
-    margin-top: 7px;
-    padding-top: 7px;
-    border-top: 1px dashed var(--border);
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-    gap: 8px;
-  }
+  .auto-row { display: none; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border); align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 8px; }
   .auto-row.show { display: flex; }
-  .auto-row input[type="number"] {
-    width: 68px;
-    background: #0d0d11;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 6px;
-    padding: 3px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .board {
-    margin: 2px 10px 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 9px;
-    flex: 1;
-  }
-  .board-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: #0d0d11;
-    padding: 3px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-  }
-  .board-tabs button {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
+  .auto-row input[type="number"] { width: 68px; background: #0d0d11; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 700; text-align: center; }
+  .board { margin: 2px 10px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 9px; flex: 1; }
+  .board-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #0d0d11; padding: 3px; border-radius: 10px; margin-bottom: 8px; }
+  .board-tabs button { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; padding: 6px; border-radius: 8px; cursor: pointer; }
   .board-tabs button.active { background: var(--panel-2); color: var(--text); }
-  .board-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
+  .board-summary { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
   .board-summary b { color: var(--text); font-size: 13px; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th { color: var(--muted); font-weight: 700; text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
   td { padding: 6px 4px; border-bottom: 1px solid #1c1c23; }
   .win-col { color: var(--green); font-weight: 800; }
   .mult-col { color: var(--purple); font-weight: 800; }
-
-  .sheet {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(0,0,0,0.7);
-    align-items: flex-end;
-    justify-content: center;
-  }
+  .sheet { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.7); align-items: flex-end; justify-content: center; }
   .sheet.open { display: flex; }
-  .sheet-box {
-    width: 100%;
-    max-width: 480px;
-    background: #14141b;
-    border-top: 1px solid var(--border);
-    border-radius: 18px 18px 0 0;
-    padding: 16px;
-  }
-  .sheet-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
+  .sheet-box { width: 100%; max-width: 480px; background: #14141b; border-top: 1px solid var(--border); border-radius: 18px 18px 0 0; padding: 16px; }
+  .sheet-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
   .toast {
-    position: fixed;
-    top: 64px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-16px);
-    background: #111827;
-    color: #fff;
-    border: 1px solid #374151;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 100;
-    white-space: nowrap;
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-16px);
+    background: #111827; color: #fff; border: 1px solid #374151; padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100; white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -515,9 +156,7 @@
   <div class="dots"><span></span><span></span></div>
   <div class="splash-sub">BAPU CLUB EDITION</div>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <div class="app">
   <header class="topbar">
     <div class="top-left">
@@ -529,11 +168,9 @@
       <button class="icon-btn" onclick="openMenu()" title="Menu">☰</button>
     </div>
   </header>
-
   <div class="history-bar">
     <div class="history-strip" id="historyStrip"></div>
     <button class="hist-more" onclick="toggleHistoryPopover()">•••</button>
-
     <div class="history-popover" id="historyPopover">
       <div class="popover-head">
         <span>Round History</span>
@@ -542,7 +179,6 @@
       <div class="popover-grid" id="historyGrid"></div>
     </div>
   </div>
-
   <div class="stage-wrap">
     <canvas id="gameCanvas"></canvas>
     <div class="stage-overlay">
@@ -560,9 +196,7 @@
       <span id="livePlayersCount">482</span>
     </div>
   </div>
-
   <div class="bet-panels" id="betPanels"></div>
-
   <section class="board">
     <div class="board-tabs">
       <button class="active" data-tab="all" onclick="switchTab('all', this)">All Bets</button>
@@ -575,18 +209,12 @@
     </div>
     <table>
       <thead>
-        <tr>
-          <th>Player</th>
-          <th>Bet INR</th>
-          <th>X</th>
-          <th>Win INR</th>
-        </tr>
+        <tr><th>Player</th><th>Bet INR</th><th>X</th><th>Win INR</th></tr>
       </thead>
       <tbody id="boardBody"></tbody>
     </table>
   </section>
 </div>
-
 <div class="sheet" id="menuSheet" onclick="if(event.target===this)closeMenu()">
   <div class="sheet-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -614,30 +242,19 @@
     </div>
   </div>
 </div>
-
 <script>
 (() => {
   const qs = new URLSearchParams(location.search);
   const STORAGE_HIST_KEY = "bapu_aviator_hist";
   const STORAGE_MY_KEY = "bapu_aviator_my";
-
-  // Default balance is 0.00 INR — only real balance from Bapu Club is loaded
   let balance = parseFloat(qs.get("balance") || "0");
   if (isNaN(balance) || balance < 0) balance = 0;
 
-  let sfxEnabled = true;
-  let musicEnabled = true;
-  let audioUnlocked = false;
-  let crashMode = "auto";
-  let activeTab = "all";
-  let phase = "WAITING";
-  let multiplier = 1.00;
-  let crashPoint = 2.00;
+  let sfxEnabled = true, musicEnabled = true, audioUnlocked = false;
+  let crashMode = "auto", activeTab = "all", phase = "WAITING";
+  let multiplier = 1.00, crashPoint = 2.00;
   const WAIT_TOTAL = 5.0;
-  let countdown = WAIT_TOTAL;
-  let flightStart = 0;
-  let crashTime = 0;
-  let rayAngle = 0;
+  let countdown = WAIT_TOTAL, flightStart = 0, crashTime = 0, rayAngle = 0;
   let lastPlanePos = { x: 40, y: 180 };
 
   let history = JSON.parse(localStorage.getItem(STORAGE_HIST_KEY) || "null") || [
@@ -647,18 +264,10 @@
   let fakeBets = [];
 
   const panels = [0, 1].map(i => ({
-    id: i,
-    mode: "bet",
-    amount: 10,
-    autoBet: false,
-    autoCashout: 2.00,
-    state: "IDLE",
-    betAmount: 0,
-    cashoutMult: 0,
-    winAmount: 0
+    id: i, mode: "bet", amount: 10, autoBet: false, autoCashout: 2.00,
+    state: "IDLE", betAmount: 0, cashoutMult: 0, winAmount: 0
   }));
 
-  /* ===================== CUSTOM ASSETS ===================== */
   const planeImg = new Image();
   let planeImgReady = false;
   planeImg.onload = () => { planeImgReady = true; };
@@ -682,42 +291,32 @@
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     } catch (_) {}
   }
-
-  ["pointerdown", "touchstart", "click"].forEach(ev => {
-    window.addEventListener(ev, unlockAudio, { passive: true });
-  });
+  ["pointerdown", "touchstart", "click"].forEach(ev => window.addEventListener(ev, unlockAudio, { passive: true }));
 
   function playFlyAwaySound() {
     if (!sfxEnabled) return;
     flewAudio.currentTime = 0;
     flewAudio.play().catch(() => {});
   }
-
   function playBeep(freq, dur = 0.08, type = "triangle", vol = 0.07) {
     if (!sfxEnabled || !audioCtx) return;
     try {
       const now = audioCtx.currentTime;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(freq, now);
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, now);
       g.gain.setValueAtTime(vol, now);
       g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start(now);
-      o.stop(now + dur + 0.02);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + dur + 0.02);
     } catch (_) {}
   }
 
   window.toggleSfx = (v) => { sfxEnabled = v; };
   window.toggleMusic = (v) => {
     musicEnabled = v;
-    if (v) bgAudio.play().catch(() => {});
-    else bgAudio.pause();
+    if (v) bgAudio.play().catch(() => {}); else bgAudio.pause();
   };
 
-  /* ===================== BAPU CLUB LIVE WALLET SYNC ===================== */
   window.addEventListener("message", (event) => {
     const d = event.data;
     if (d && d.type === "SET_BALANCE" && typeof d.balance === "number") {
@@ -725,34 +324,24 @@
       updateBalanceUI();
     }
   });
-
   function syncBalanceToParent() {
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: "AVIATOR_BALANCE",
-        balance: Number(balance.toFixed(2))
-      }, "*");
+      window.parent.postMessage({ type: "AVIATOR_BALANCE", balance: Number(balance.toFixed(2)) }, "*");
     }
   }
 
   const toastEl = document.getElementById("toast");
   function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
+    toastEl.textContent = msg; toastEl.classList.add("show");
     clearTimeout(toast._t);
     toast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
   }
-
   function saveState() {
     localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(history.slice(0, 30)));
     localStorage.setItem(STORAGE_MY_KEY, JSON.stringify(myBets.slice(0, 40)));
     syncBalanceToParent();
   }
-
-  function updateBalanceUI() {
-    document.getElementById("balanceDisplay").textContent = `${balance.toFixed(2)} INR`;
-  }
-
+  function updateBalanceUI() { document.getElementById("balanceDisplay").textContent = `${balance.toFixed(2)} INR`; }
   window.setCrashMode = (val) => {
     crashMode = val;
     document.getElementById("adminCrashRow").style.display = val === "admin" ? "flex" : "none";
@@ -775,23 +364,14 @@
     const wrap = document.getElementById("betPanels");
     wrap.innerHTML = panels.map(p => {
       const isBet = p.mode === "bet";
-      let btnClass = "action-btn";
-      let mainLabel = "Bet";
-      let subLabel = `${p.amount.toFixed(2)} INR`;
-
+      let btnClass = "action-btn", mainLabel = "Bet", subLabel = `${p.amount.toFixed(2)} INR`;
       if (phase === "FLYING" && p.state === "ACTIVE") {
-        btnClass += " cashout";
-        mainLabel = "Cash Out";
-        subLabel = `${(p.betAmount * multiplier).toFixed(2)} INR`;
+        btnClass += " cashout"; mainLabel = "Cash Out"; subLabel = `${(p.betAmount * multiplier).toFixed(2)} INR`;
       } else if (p.state === "QUEUED") {
-        btnClass += " cancel";
-        mainLabel = "Cancel";
-        subLabel = `${p.betAmount.toFixed(2)} INR`;
+        btnClass += " cancel"; mainLabel = "Cancel"; subLabel = `${p.betAmount.toFixed(2)} INR`;
       } else if (p.state === "CASHED") {
-        mainLabel = "Bet";
-        subLabel = `Won ${p.winAmount.toFixed(2)}`;
+        mainLabel = "Bet"; subLabel = `Won ${p.winAmount.toFixed(2)}`;
       }
-
       return `
         <div class="bet-card">
           <div class="bet-top-row">
@@ -838,35 +418,21 @@
     if (p.state !== "IDLE" && p.state !== "CASHED") return false;
     if (balance < p.amount) { toast("बैलेंस कम है — Bapu Club में Deposit करें"); return false; }
     balance = Number((balance - p.amount).toFixed(2));
-    p.betAmount = p.amount;
-    p.cashoutMult = 0;
-    p.winAmount = 0;
-    p.state = "QUEUED";
-    updateBalanceUI();
-    saveState();
-    playBeep(520, 0.06, "sine", 0.05);
+    p.betAmount = p.amount; p.cashoutMult = 0; p.winAmount = 0; p.state = "QUEUED";
+    updateBalanceUI(); saveState(); playBeep(520, 0.06, "sine", 0.05);
     toast(`Bet placed: ₹${p.amount.toFixed(2)}`);
-    renderPanels();
-    renderBoard();
+    renderPanels(); renderBoard();
     return true;
   }
 
   window.onPanelAction = (id) => {
     unlockAudio();
     const p = panels[id];
-    if (phase === "FLYING" && p.state === "ACTIVE") {
-      cashOut(p, multiplier);
-      return;
-    }
+    if (phase === "FLYING" && p.state === "ACTIVE") { cashOut(p, multiplier); return; }
     if (p.state === "QUEUED") {
       balance = Number((balance + p.betAmount).toFixed(2));
-      p.betAmount = 0;
-      p.state = "IDLE";
-      updateBalanceUI();
-      saveState();
-      renderPanels();
-      renderBoard();
-      return;
+      p.betAmount = 0; p.state = "IDLE";
+      updateBalanceUI(); saveState(); renderPanels(); renderBoard(); return;
     }
     placeBet(p);
   };
@@ -875,42 +441,31 @@
     if (p.state !== "ACTIVE") return;
     const win = Number((p.betAmount * mult).toFixed(2));
     balance = Number((balance + win).toFixed(2));
-    p.state = "CASHED";
-    p.cashoutMult = Number(mult.toFixed(2));
-    p.winAmount = win;
+    p.state = "CASHED"; p.cashoutMult = Number(mult.toFixed(2)); p.winAmount = win;
     myBets.unshift({ player: `You #${p.id + 1}`, bet: p.betAmount, mult: p.cashoutMult, win });
     playBeep(880, 0.14, "triangle", 0.08);
     toast(`Cashed out @ ${mult.toFixed(2)}x (+₹${win.toFixed(2)})`);
-    updateBalanceUI();
-    saveState();
-    renderPanels();
-    renderBoard();
+    updateBalanceUI(); saveState(); renderPanels(); renderBoard();
   }
 
   function seedFakeBets() {
     const names = ["1***6", "1***7", "1***2", "1***9", "2***4", "3***1", "5***8", "7***3"];
     fakeBets = names.map((n, idx) => ({
-      player: n,
-      bet: [50, 100, 250, 500, 1000, 2200, 700, 1500][idx % 8],
-      targetMult: Number((1.25 + Math.random() * 4.5).toFixed(2)),
-      mult: null,
-      win: 0
+      player: n, bet: [50, 100, 250, 500, 1000, 2200, 700, 1500][idx % 8],
+      targetMult: Number((1.25 + Math.random() * 4.5).toFixed(2)), mult: null, win: 0
     }));
   }
 
   function renderHistory() {
-    const strip = document.getElementById("historyStrip");
-    const grid = document.getElementById("historyGrid");
     const pillHtml = (x) => {
       const cls = x >= 10 ? "high" : (x >= 2 ? "mid" : "");
       return `<span class="hist-pill ${cls}">${Number(x).toFixed(2)}x</span>`;
     };
-    strip.innerHTML = history.slice(0, 14).map(pillHtml).join("");
-    grid.innerHTML = history.slice(0, 25).map(pillHtml).join("");
+    document.getElementById("historyStrip").innerHTML = history.slice(0, 14).map(pillHtml).join("");
+    document.getElementById("historyGrid").innerHTML = history.slice(0, 25).map(pillHtml).join("");
   }
 
   window.toggleHistoryPopover = () => document.getElementById("historyPopover").classList.toggle("open");
-
   window.switchTab = (tab, btn) => {
     activeTab = tab;
     document.querySelectorAll(".board-tabs button").forEach(b => b.classList.remove("active"));
@@ -923,36 +478,32 @@
     let rows = [];
     if (activeTab === "my") {
       const activeRows = panels.filter(p => p.state === "QUEUED" || p.state === "ACTIVE").map(p => ({
-        player: `You #${p.id + 1}`, bet: p.betAmount, mult: p.state === "ACTIVE" ? multiplier : "-", win: 0
+        player: `You #${p.id + 1}`, bet: p.betAmount, mult: p.state === "ACTIVE" ? multiplier : null, win: 0
       }));
       rows = [...activeRows, ...myBets];
     } else if (activeTab === "top") {
       rows = [...myBets, ...fakeBets.filter(b => b.win > 0)].sort((a, b) => b.win - a.win).slice(0, 12);
     } else {
       const myActive = panels.filter(p => p.state === "QUEUED" || p.state === "ACTIVE").map(p => ({
-        player: `You #${p.id + 1}`, bet: p.betAmount, mult: p.state === "ACTIVE" ? multiplier : "-", win: 0
+        player: `You #${p.id + 1}`, bet: p.betAmount, mult: p.state === "ACTIVE" ? multiplier : null, win: 0
       }));
       rows = [...myActive, ...fakeBets];
     }
-
     const totalWin = rows.reduce((s, r) => s + (r.win || 0), 0);
     document.getElementById("boardCount").textContent = rows.length;
     document.getElementById("boardTotalWin").textContent = totalWin.toFixed(2);
-
     tbody.innerHTML = rows.slice(0, 15).map(r => `
       <tr>
         <td>${r.player}</td>
         <td>${Number(r.bet).toFixed(2)}</td>
-        <td class="mult-col">${typeof r.mult === "number" ? r.mult.toFixed(2) + "x" : r.mult}</td>
+        <td class="mult-col">${typeof r.mult === "number" ? r.mult.toFixed(2) + "x" : "-"}</td>
         <td class="${r.win > 0 ? "win-col" : ""}">${r.win > 0 ? r.win.toFixed(2) : "-"}</td>
       </tr>
     `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No bets yet</td></tr>`;
   }
 
-  /* ===================== CANVAS WITH REAL plane.png ===================== */
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
-
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
@@ -966,71 +517,51 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(tilt);
-
     if (planeImgReady) {
       const w = 96;
       const h = (planeImg.height / planeImg.width) * w || 48;
       ctx.drawImage(planeImg, -w * 0.5, -h * 0.5, w, h);
     } else {
       ctx.fillStyle = "#ff1e4d";
-      ctx.beginPath();
-      ctx.moveTo(26, 0);
-      ctx.lineTo(-22, -12);
-      ctx.lineTo(-14, 0);
-      ctx.lineTo(-22, 12);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(-22, -12); ctx.lineTo(-14, 0); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
 
   function drawStage(now) {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
     ctx.clearRect(0, 0, w, h);
 
     ctx.save();
     ctx.translate(0, h);
     ctx.rotate(rayAngle);
-    const numRays = 24;
-    const maxR = Math.hypot(w, h) * 1.4;
+    const numRays = 24, maxR = Math.hypot(w, h) * 1.4;
     for (let i = 0; i < numRays; i++) {
       ctx.rotate((Math.PI * 2) / numRays);
       ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.032)" : "rgba(0,0,0,0)";
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(-28, -maxR);
-      ctx.lineTo(28, -maxR);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-28, -maxR); ctx.lineTo(28, -maxR); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
 
     if (phase === "FLYING") {
       const glowColor = multiplier >= 10 ? "rgba(225, 29, 72, 0.25)"
-        : multiplier >= 2 ? "rgba(168, 85, 247, 0.22)"
-        : "rgba(56, 189, 248, 0.18)";
+        : multiplier >= 2 ? "rgba(168, 85, 247, 0.22)" : "rgba(56, 189, 248, 0.18)";
       const rad = ctx.createRadialGradient(w * 0.5, h * 0.46, 10, w * 0.5, h * 0.46, w * 0.48);
-      rad.addColorStop(0, glowColor);
-      rad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = rad;
-      ctx.fillRect(0, 0, w, h);
+      rad.addColorStop(0, glowColor); rad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rad; ctx.fillRect(0, 0, w, h);
     }
 
-    const baseX = 12;
-    const baseY = h - 10;
-
+    const baseX = 12, baseY = h - 10;
     if (phase === "FLYING") {
-      const elapsed = (now - flightStart) / 1000;
-      const t = Math.min(1, 1 - Math.exp(-elapsed * 0.42));
+      const elapsed = Math.max(0, (now - flightStart) / 1000);
+      const t = Math.max(0, Math.min(1, 1 - Math.exp(-elapsed * 0.42)));
       const bobY = Math.sin(elapsed * 3.4) * 6;
       const endX = baseX + (w * 0.72) * t + 32;
       const endY = baseY - (h * 0.66) * Math.pow(t, 0.85) + bobY - 14;
       lastPlanePos = { x: endX, y: endY };
 
-      const cpX = baseX + (endX - baseX) * 0.58;
-      const cpY = baseY;
-
+      const cpX = baseX + (endX - baseX) * 0.58, cpY = baseY;
       const fillGrad = ctx.createLinearGradient(0, endY, 0, baseY);
       fillGrad.addColorStop(0, "rgba(225, 29, 72, 0.52)");
       fillGrad.addColorStop(1, "rgba(225, 29, 72, 0.08)");
@@ -1045,67 +576,44 @@
       ctx.beginPath();
       ctx.moveTo(baseX, baseY);
       ctx.quadraticCurveTo(cpX, cpY, endX - 24, endY + 12);
-      ctx.strokeStyle = "#ff1e4d";
-      ctx.lineWidth = 4;
-      ctx.stroke();
+      ctx.strokeStyle = "#ff1e4d"; ctx.lineWidth = 4; ctx.stroke();
 
-      const tilt = -0.08 - Math.cos(elapsed * 3.4) * 0.03;
-      drawPlane(endX, endY, tilt);
+      drawPlane(endX, endY, -0.08 - Math.cos(elapsed * 3.4) * 0.03);
     } else if (phase === "CRASHED") {
-      const sinceCrash = (now - crashTime) / 1000;
+      const sinceCrash = Math.max(0, (now - crashTime) / 1000);
       if (sinceCrash < 0.75) {
-        const fx = lastPlanePos.x + sinceCrash * 520;
-        const fy = lastPlanePos.y - sinceCrash * 260;
-        drawPlane(fx, fy, -0.28);
+        drawPlane(lastPlanePos.x + sinceCrash * 520, lastPlanePos.y - sinceCrash * 260, -0.28);
       }
     }
   }
 
   function startWaiting() {
-    phase = "WAITING";
-    countdown = WAIT_TOTAL;
-    multiplier = 1.00;
+    phase = "WAITING"; countdown = WAIT_TOTAL; multiplier = 1.00;
     seedFakeBets();
-    panels.forEach(p => {
-      if (p.autoBet && p.state === "IDLE") placeBet(p);
-    });
-    renderPanels();
-    renderBoard();
+    panels.forEach(p => { if (p.autoBet && p.state === "IDLE") placeBet(p); });
+    renderPanels(); renderBoard();
   }
-
-  function startFlight() {
-    phase = "FLYING";
-    crashPoint = generateCrashPoint();
-    flightStart = performance.now();
-    panels.forEach(p => {
-      if (p.state === "QUEUED") p.state = "ACTIVE";
-    });
+  function startFlight(now) {
+    phase = "FLYING"; crashPoint = generateCrashPoint(); flightStart = now;
+    panels.forEach(p => { if (p.state === "QUEUED") p.state = "ACTIVE"; });
     renderPanels();
   }
-
-  function triggerCrash() {
-    phase = "CRASHED";
-    crashTime = performance.now();
-    history.unshift(crashPoint);
-    history = history.slice(0, 30);
+  function triggerCrash(now) {
+    phase = "CRASHED"; crashTime = now;
+    history.unshift(crashPoint); history = history.slice(0, 30);
     panels.forEach(p => {
       if (p.state === "ACTIVE") {
         myBets.unshift({ player: `You #${p.id + 1}`, bet: p.betAmount, mult: crashPoint, win: 0 });
-        p.state = "IDLE";
-        p.betAmount = 0;
+        p.state = "IDLE"; p.betAmount = 0;
       }
     });
-    playFlyAwaySound();
-    renderHistory();
-    renderPanels();
-    renderBoard();
-    saveState();
+    playFlyAwaySound(); renderHistory(); renderPanels(); renderBoard(); saveState();
     setTimeout(startWaiting, 2600);
   }
 
   let lastFrame = performance.now();
   function loop(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - lastFrame) / 1000));
     lastFrame = now;
     rayAngle += dt * 0.14;
 
@@ -1120,11 +628,10 @@
       multEl.style.display = "none";
       waitBox.classList.add("show");
       waitBar.style.width = `${Math.max(0, (countdown / WAIT_TOTAL) * 100)}%`;
-      if (countdown <= 0) startFlight();
+      if (countdown <= 0) startFlight(now);
     } else if (phase === "FLYING") {
-      const elapsed = (now - flightStart) / 1000;
+      const elapsed = Math.max(0, (now - flightStart) / 1000);
       multiplier = Number((1 + Math.pow(elapsed, 1.38) * 0.28).toFixed(2));
-
       waitBox.classList.remove("show");
       flewEl.classList.remove("show");
       multEl.style.display = "block";
@@ -1132,24 +639,18 @@
       multEl.textContent = `${multiplier.toFixed(2)}x`;
 
       panels.forEach(p => {
-        if (p.mode === "auto" && p.state === "ACTIVE" && multiplier >= p.autoCashout) {
-          cashOut(p, p.autoCashout);
-        }
+        if (p.mode === "auto" && p.state === "ACTIVE" && multiplier >= p.autoCashout) cashOut(p, p.autoCashout);
       });
-
       fakeBets.forEach(b => {
         if (!b.mult && multiplier >= b.targetMult) {
-          b.mult = b.targetMult;
-          b.win = Number((b.bet * b.mult).toFixed(2));
+          b.mult = b.targetMult; b.win = Number((b.bet * b.mult).toFixed(2));
         }
       });
-
-      renderPanels();
-      renderBoard();
+      renderPanels(); renderBoard();
 
       if (multiplier >= crashPoint) {
         multiplier = crashPoint;
-        triggerCrash();
+        triggerCrash(now);
       }
     } else {
       waitBox.classList.remove("show");
@@ -1167,19 +668,12 @@
   window.openMenu = () => document.getElementById("menuSheet").classList.add("open");
   window.closeMenu = () => document.getElementById("menuSheet").classList.remove("open");
   window.handleBack = () => {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: "AVIATOR_CLOSE" }, "*");
-    } else {
-      history.back();
-    }
+    if (window.parent && window.parent !== window) window.parent.postMessage({ type: "AVIATOR_CLOSE" }, "*");
+    else history.back();
   };
 
-  resizeCanvas();
-  updateBalanceUI();
-  renderHistory();
-  startWaiting();
+  resizeCanvas(); updateBalanceUI(); renderHistory(); startWaiting();
   requestAnimationFrame(loop);
-
   setTimeout(() => {
     const sp = document.getElementById("splash");
     sp.classList.add("hide");
